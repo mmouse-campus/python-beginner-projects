@@ -49,8 +49,30 @@ class Pokemon:
 
         # Consider type advantages
         version = ["Fire", "Water", "Grass"]
-        for i, k in enumerate(version):
-            if self.types == k:
+        if "Electric" in (self.types, Pokemon2.types):
+            if {self.types, Pokemon2.types} == {"Electric", "Water"}:
+                if self.types == "Electric":
+                    self.attack *= 2
+                    self.defense *= 2
+                    Pokemon2.attack /= 2
+                    Pokemon2.defense /= 2
+                    string_1_attack = "\nIts super effective!"
+                    string_2_attack = "\nIts not very effective..."
+                else:
+                    Pokemon2.attack *= 2
+                    Pokemon2.defense *= 2
+                    self.attack /= 2
+                    self.defense /= 2
+                    string_1_attack = "\nIts not very effective..."
+                    string_2_attack = "\nIts super effective!"
+            else:
+                string_1_attack = "\nIts normally effective."
+                string_2_attack = "\nIts normally effective."
+        else:
+            for i, k in enumerate(version):
+                if self.types != k:
+                    continue
+
                 # Both are same type
                 if Pokemon2.types == k:
                     string_1_attack = "\nIts not very effective..."
@@ -198,4 +220,11 @@ if __name__ == "__main__":
         {"ATTACK": 2, "DEFENSE": 4},
     )
 
-    Blastoise.fight(Squirtle)  # Get them to fight
+    Pikachu = Pokemon(
+        "Pikachu",
+        "Electric",
+        ["Thunder Shock", "Quick Attack", "Electro Ball", "Thunderbolt"],
+        {"ATTACK": 7, "DEFENSE": 5},
+    )
+
+    Pikachu.fight(Squirtle)  # Get them to fight
